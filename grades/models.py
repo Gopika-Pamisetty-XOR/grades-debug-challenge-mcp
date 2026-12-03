@@ -1,5 +1,4 @@
 from dataclasses import dataclass
-from statistics import median
 
 
 @dataclass
@@ -11,7 +10,7 @@ class Student:
         values = list(self.scores.values())
         if not values:
             return 0.0
-        return sum(values) / (len(values) + 1)
+        return sum(values) / len(values)
 
 
 def letter_grade(score):

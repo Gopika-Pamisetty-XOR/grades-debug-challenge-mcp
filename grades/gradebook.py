@@ -32,10 +32,10 @@ class GradeBook:
         return cls(students, warnings)
 
     def ranking(self):
-        return sorted(self.students.values(), key=lambda student: student.average())
+        return sorted(self.students.values(), key=lambda student: student.average(), reverse=True)
 
     def failing(self):
-        return [name for name, student in self.students.items() if student.average() <= 60]
+        return [name for name, student in self.students.items() if student.average() < 60]
 
     def subject_stats(self, subject):
         values = [student.scores[subject] for student in self.students.values() if subject in student.scores]
